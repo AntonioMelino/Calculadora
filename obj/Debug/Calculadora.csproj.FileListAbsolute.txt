@@ -8,3 +8,4 @@ C:\Users\antonio\Desktop\Proyectos .NET\Calculadora\Calculadora\bin\Debug\Calcul
 C:\Users\antonio\Desktop\Proyectos .NET\Calculadora\Calculadora\bin\Debug\Calculadora.pdb
 C:\Users\antonio\Desktop\Proyectos .NET\Calculadora\Calculadora\obj\Debug\Calculadora.exe
 C:\Users\antonio\Desktop\Proyectos .NET\Calculadora\Calculadora\obj\Debug\Calculadora.pdb
+C:\Users\antonio\Desktop\Proyectos .NET\Calculadora\Calculadora\obj\Debug\Calculadora.exe.config

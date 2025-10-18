@@ -8,7 +8,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
 namespace Calculadora
 {
     public partial class Form1 : Form
@@ -20,136 +19,183 @@ namespace Calculadora
         public Form1()
         {
             InitializeComponent();
+            this.BackColor = Color.WhiteSmoke;
+            this.KeyPreview = true;
+            this.KeyDown += Form1_KeyDown;
         }
-
         // Convierte el texto de la pantalla a double, aceptando ',' o '.'
         private bool TryParsePantalla(out double valor)
         {
             valor = 0;
             if (string.IsNullOrWhiteSpace(txtResultado.Text))
                 return false;
-
             // Normalizar coma a punto para evitar problemas culturales
             string raw = txtResultado.Text.Trim().Replace(',', '.');
-
             return double.TryParse(raw, NumberStyles.Any, CultureInfo.InvariantCulture, out valor);
         }
-
         private void AgregarNumero(string digito)
         {
-            if(operacionEnCurso)
+            if (operacionEnCurso)
             {
-                txtResultado.Clear();
+                // No borramos toda la pantalla, sino que seguimos la operación
                 operacionEnCurso = false;
             }
-
-            // Evitar ceros a la izquierda innecesarios
-            if (txtResultado.Text == "0")
-                txtResultado.Text = digito;
-            else
-                txtResultado.Text += digito;
+            // Si la pantalla está vacía o termina con operador, agregamos espacio
+            if (txtResultado.Text.Length > 0 && "+-*/".Contains(txtResultado.Text.Last()))
+                txtResultado.Text += " ";
+            txtResultado.Text += digito;
         }
-
         private void GuardarOperacion(string op)
         {
-            if (TryParsePantalla(out numero1))
-            {
-                operacion = op;
-                operacionEnCurso = true;
-            }
-            else
-            {
-                // si no hay número, asumimos 0 como primer operando
-                numero1 = 0;
-                operacion = op;
-                operacionEnCurso = true;
-            }
+            if (string.IsNullOrEmpty(txtResultado.Text))
+                txtResultado.Text = "0";
+            // Evitar doble operador
+            if (txtResultado.Text.EndsWith(" ") || "+-*/".Contains(txtResultado.Text.Last()))
+                txtResultado.Text = txtResultado.Text.TrimEnd();
+            txtResultado.Text += " " + op + " ";
+            operacionEnCurso = true;
+            operacion = op; // guardamos la operación actual
         }
-
         private void EjecutarOperacion()
         {
-            if (!TryParsePantalla(out numero2)) return;
-
-            double resultado = 0;
-
-            switch (operacion)
+            try
             {
-                case "+":
-                    resultado = numero1 + numero2;
-                    break;
-                case "-":
-                    resultado = numero1 - numero2;
-                    break;
-                case "*":
-                    resultado = numero1 * numero2;
-                    break;
-                case "/":
-                    if (numero2 == 0)
-                    {
-                        txtResultado.Text = "Error";
-                        operacion = "";
-                        return;
-                    }
-                    resultado = numero1 / numero2;
-                    break;
-                default:
-                    // si no había operación definida, no hacemos nada
-                    return;
+                // Dividimos la cadena por espacios: "2 + 3" -> ["2", "+", "3"]
+                string[] partes = txtResultado.Text.Split(' ');
+                if (partes.Length < 3) return; // no hay operación completa
+                // Tomamos el primer y último número
+                numero1 = double.Parse(partes[0].Replace(',', '.'), CultureInfo.InvariantCulture);
+                numero2 = double.Parse(partes[2].Replace(',', '.'), CultureInfo.InvariantCulture);
+                double resultado = 0;
+                switch (partes[1])
+                {
+                    case "+": resultado = numero1 + numero2; break;
+                    case "-": resultado = numero1 - numero2; break;
+                    case "*": resultado = numero1 * numero2; break;
+                    case "/":
+                        if (numero2 == 0)
+                        {
+                            txtResultado.Text = "Error";
+                            return;
+                        }
+                        resultado = numero1 / numero2;
+                        break;
+                }
+                txtResultado.Text = resultado.ToString(CultureInfo.InvariantCulture).Replace('.', ',');
+                numero1 = resultado;
+                operacionEnCurso = true;
+                operacion = "";
             }
-
-            // Mostrar resultado con la cultura actual (reemplazamos '.' por ',' si la cultura lo usa)
-            txtResultado.Text = resultado.ToString(CultureInfo.InvariantCulture).Replace('.', ',');
-            // Preparar para seguir operando con el resultado
-            numero1 = resultado;
-            operacion = "";
-            operacionEnCurso = true; // si el usuario presiona un número, empezará a escribir un nuevo número
+            catch
+            {
+                txtResultado.Text = "Error";
+            }
         }
-
-        // -------- Botones 0..9 ----------
-        private void btnCero_Click(object sender, EventArgs e) => AgregarNumero("0");
-        private void btnUno_Click(object sender, EventArgs e) => AgregarNumero("1");
-        private void btnDos_Click(object sender, EventArgs e) => AgregarNumero("2");
-        private void btnTres_Click(object sender, EventArgs e) => AgregarNumero("3");
-        private void btnCuatro_Click(object sender, EventArgs e) => AgregarNumero("4");
-        private void btnCinco_Click(object sender, EventArgs e) => AgregarNumero("5");
-        private void btnSeis_Click(object sender, EventArgs e) => AgregarNumero("6");
-        private void btnSiete_Click(object sender, EventArgs e) => AgregarNumero("7");
-        private void btnOcho_Click(object sender, EventArgs e) => AgregarNumero("8");
-        private void btnNueve_Click(object sender, EventArgs e) => AgregarNumero("9");
-
+        private void EjecutarBoton(Button btn, Action accion)
+        {
+            accion.Invoke();        // Ejecuta la acción del botón
+            this.ActiveControl = null; // Quita el foco del botón
+        }
+        //  Botones
+        private void btnCero_Click(object sender, EventArgs e) => EjecutarBoton(btnCero, () => AgregarNumero("0"));
+        private void btnUno_Click(object sender, EventArgs e) => EjecutarBoton(btnUno, () => AgregarNumero("1"));
+        private void btnDos_Click(object sender, EventArgs e) => EjecutarBoton(btnDos, () => AgregarNumero("2"));
+        private void btnTres_Click(object sender, EventArgs e) => EjecutarBoton(btnTres, () => AgregarNumero("3"));
+        private void btnCuatro_Click(object sender, EventArgs e) => EjecutarBoton(btnCuatro, () => AgregarNumero("4"));
+        private void btnCinco_Click(object sender, EventArgs e) => EjecutarBoton(btnCinco, () => AgregarNumero("5"));
+        private void btnSeis_Click(object sender, EventArgs e) => EjecutarBoton(btnSeis, () => AgregarNumero("6"));
+        private void btnSiete_Click(object sender, EventArgs e) => EjecutarBoton(btnSiete, () => AgregarNumero("7"));
+        private void btnOcho_Click(object sender, EventArgs e) => EjecutarBoton(btnOcho, () => AgregarNumero("8"));
+        private void btnNueve_Click(object sender, EventArgs e) => EjecutarBoton(btnNueve, () => AgregarNumero("9"));
         // Punto decimal
         private void btnPunto_Click(object sender, EventArgs e)
         {
+            // Ejecutamos la lógica normal del punto
             if (operacionEnCurso)
             {
                 txtResultado.Clear();
                 operacionEnCurso = false;
             }
-
-            if (string.IsNullOrEmpty(txtResultado.Text))
-                txtResultado.Text = "0,"; // usamos coma visualmente (se convertirá al parsear)
-            else if (!txtResultado.Text.Contains(",") && !txtResultado.Text.Contains("."))
-                txtResultado.Text += ",";
+            string[] partes = txtResultado.Text.Split(' ');
+            string ultimoNumero = partes.Length > 0 ? partes[partes.Length - 1] : "";
+            // Solo agregamos ',' si el último número no tiene decimal
+            if (!ultimoNumero.Contains(",") && !ultimoNumero.Contains("."))
+            {
+                if (string.IsNullOrEmpty(ultimoNumero))
+                    txtResultado.Text += "0,"; // si es vacío, agregamos 0,
+                else
+                    txtResultado.Text += ",";
+            }
+            // Quitar foco del botón al terminar
+            this.ActiveControl = null;
         }
-
         // Limpiar todo
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
+            // Ejecutamos la lógica normal de limpiar
             txtResultado.Clear();
             numero1 = 0;
             numero2 = 0;
             operacion = "";
             operacionEnCurso = false;
+            // Quitar foco del botón al terminar
+            this.ActiveControl = null;
         }
-
-        // Operaciones
-        private void btnSumar_Click(object sender, EventArgs e) => GuardarOperacion("+");
-        private void btnRestar_Click(object sender, EventArgs e) => GuardarOperacion("-");
-        private void btnMultiplicar_Click(object sender, EventArgs e) => GuardarOperacion("*");
-        private void btnDividir_Click(object sender, EventArgs e) => GuardarOperacion("/");
-
-        // Igual
-        private void btnIgual_Click(object sender, EventArgs e) => EjecutarOperacion();
- 
+        private void btnSumar_Click(object sender, EventArgs e) => EjecutarBoton(btnSumar, () => GuardarOperacion("+"));
+        private void btnRestar_Click(object sender, EventArgs e) => EjecutarBoton(btnRestar, () => GuardarOperacion("-"));
+        private void btnMultiplicar_Click(object sender, EventArgs e) => EjecutarBoton(btnMultiplicar, () => GuardarOperacion("*"));
+        private void btnDividir_Click(object sender, EventArgs e) => EjecutarBoton(btnDividir, () => GuardarOperacion("/"));
+        private void btnIgual_Click(object sender, EventArgs e) => EjecutarBoton(btnIgual, () => EjecutarOperacion());
+        private void Form1_KeyDown(object sender, KeyEventArgs e)
+        {
+            // Números
+            if ((e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9) ||
+                (e.KeyCode >= Keys.NumPad0 && e.KeyCode <= Keys.NumPad9))
+            {
+                // Convertimos la tecla a string
+                string digito = ((e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9) ?
+                                (e.KeyCode - Keys.D0).ToString() :
+                                (e.KeyCode - Keys.NumPad0).ToString());
+                AgregarNumero(digito);
+                return;
+            }
+            // Operadores
+            switch (e.KeyCode)
+            {
+                case Keys.Add: // teclado numérico +
+                    btnSumar.PerformClick();
+                    break;
+                case Keys.Subtract: // teclado numérico -
+                    btnRestar.PerformClick();
+                    break;
+                case Keys.Multiply:
+                    btnMultiplicar.PerformClick();
+                    break;
+                case Keys.Divide:
+                    btnDividir.PerformClick();
+                    break;
+                // Operadores teclado principal
+                case Keys.OemMinus: // -
+                    btnRestar.PerformClick();
+                    break;
+                case Keys.Oemplus: // + (puede necesitar Shift)
+                    btnSumar.PerformClick();
+                    break;
+                case Keys.Enter:
+                    btnIgual.PerformClick();
+                    break;
+                case Keys.Back:
+                    if (!string.IsNullOrEmpty(txtResultado.Text))
+                        txtResultado.Text = txtResultado.Text.Substring(0, txtResultado.Text.Length - 1);
+                    break;
+                case Keys.Escape:
+                    btnLimpiar.PerformClick();
+                    break;
+                case Keys.OemPeriod: // punto del teclado principal
+                case Keys.Decimal:   // punto del numpad
+                    btnPunto.PerformClick();
+                    break;
+            }
+        }
     }
 }

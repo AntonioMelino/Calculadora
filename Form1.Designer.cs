@@ -32,7 +32,6 @@
             this.btnOcho = new System.Windows.Forms.Button();
             this.btnNueve = new System.Windows.Forms.Button();
             this.btnCuatro = new System.Windows.Forms.Button();
-            this.btnUno = new System.Windows.Forms.Button();
             this.btnCinco = new System.Windows.Forms.Button();
             this.btnSeis = new System.Windows.Forms.Button();
             this.btnDos = new System.Windows.Forms.Button();
@@ -46,193 +45,248 @@
             this.btnLimpiar = new System.Windows.Forms.Button();
             this.btnSumar = new System.Windows.Forms.Button();
             this.txtResultado = new System.Windows.Forms.TextBox();
+            this.btnUno = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnSiete
             // 
-            this.btnSiete.Location = new System.Drawing.Point(39, 124);
+            this.btnSiete.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSiete.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSiete.Location = new System.Drawing.Point(40, 146);
             this.btnSiete.Name = "btnSiete";
             this.btnSiete.Size = new System.Drawing.Size(89, 51);
             this.btnSiete.TabIndex = 0;
+            this.btnSiete.TabStop = false;
             this.btnSiete.Text = "7";
             this.btnSiete.UseVisualStyleBackColor = true;
             this.btnSiete.Click += new System.EventHandler(this.btnSiete_Click);
             // 
             // btnOcho
             // 
-            this.btnOcho.Location = new System.Drawing.Point(134, 124);
+            this.btnOcho.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnOcho.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOcho.Location = new System.Drawing.Point(135, 146);
             this.btnOcho.Name = "btnOcho";
             this.btnOcho.Size = new System.Drawing.Size(89, 51);
             this.btnOcho.TabIndex = 1;
+            this.btnOcho.TabStop = false;
             this.btnOcho.Text = "8";
             this.btnOcho.UseVisualStyleBackColor = true;
             this.btnOcho.Click += new System.EventHandler(this.btnOcho_Click);
             // 
             // btnNueve
             // 
-            this.btnNueve.Location = new System.Drawing.Point(229, 124);
+            this.btnNueve.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnNueve.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNueve.Location = new System.Drawing.Point(230, 146);
             this.btnNueve.Name = "btnNueve";
             this.btnNueve.Size = new System.Drawing.Size(89, 51);
             this.btnNueve.TabIndex = 2;
+            this.btnNueve.TabStop = false;
             this.btnNueve.Text = "9";
             this.btnNueve.UseVisualStyleBackColor = true;
             this.btnNueve.Click += new System.EventHandler(this.btnNueve_Click);
             // 
             // btnCuatro
             // 
-            this.btnCuatro.Location = new System.Drawing.Point(39, 181);
+            this.btnCuatro.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnCuatro.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCuatro.Location = new System.Drawing.Point(40, 203);
             this.btnCuatro.Name = "btnCuatro";
             this.btnCuatro.Size = new System.Drawing.Size(89, 51);
             this.btnCuatro.TabIndex = 3;
+            this.btnCuatro.TabStop = false;
             this.btnCuatro.Text = "4";
             this.btnCuatro.UseVisualStyleBackColor = true;
             this.btnCuatro.Click += new System.EventHandler(this.btnCuatro_Click);
             // 
-            // btnUno
-            // 
-            this.btnUno.Location = new System.Drawing.Point(39, 238);
-            this.btnUno.Name = "btnUno";
-            this.btnUno.Size = new System.Drawing.Size(89, 51);
-            this.btnUno.TabIndex = 4;
-            this.btnUno.Text = "1";
-            this.btnUno.UseVisualStyleBackColor = true;
-            this.btnUno.Click += new System.EventHandler(this.btnUno_Click);
-            // 
             // btnCinco
             // 
-            this.btnCinco.Location = new System.Drawing.Point(134, 181);
+            this.btnCinco.BackColor = System.Drawing.SystemColors.Control;
+            this.btnCinco.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnCinco.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCinco.Location = new System.Drawing.Point(135, 203);
             this.btnCinco.Name = "btnCinco";
             this.btnCinco.Size = new System.Drawing.Size(89, 51);
             this.btnCinco.TabIndex = 5;
+            this.btnCinco.TabStop = false;
             this.btnCinco.Text = "5";
-            this.btnCinco.UseVisualStyleBackColor = true;
+            this.btnCinco.UseVisualStyleBackColor = false;
             this.btnCinco.Click += new System.EventHandler(this.btnCinco_Click);
             // 
             // btnSeis
             // 
-            this.btnSeis.Location = new System.Drawing.Point(229, 181);
+            this.btnSeis.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSeis.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSeis.Location = new System.Drawing.Point(230, 203);
             this.btnSeis.Name = "btnSeis";
             this.btnSeis.Size = new System.Drawing.Size(89, 51);
             this.btnSeis.TabIndex = 6;
+            this.btnSeis.TabStop = false;
             this.btnSeis.Text = "6";
             this.btnSeis.UseVisualStyleBackColor = true;
             this.btnSeis.Click += new System.EventHandler(this.btnSeis_Click);
             // 
             // btnDos
             // 
-            this.btnDos.Location = new System.Drawing.Point(134, 238);
+            this.btnDos.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnDos.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDos.Location = new System.Drawing.Point(135, 260);
             this.btnDos.Name = "btnDos";
             this.btnDos.Size = new System.Drawing.Size(89, 51);
             this.btnDos.TabIndex = 7;
+            this.btnDos.TabStop = false;
             this.btnDos.Text = "2";
             this.btnDos.UseVisualStyleBackColor = true;
             this.btnDos.Click += new System.EventHandler(this.btnDos_Click);
             // 
             // btnTres
             // 
-            this.btnTres.Location = new System.Drawing.Point(229, 238);
+            this.btnTres.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnTres.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTres.Location = new System.Drawing.Point(230, 260);
             this.btnTres.Name = "btnTres";
             this.btnTres.Size = new System.Drawing.Size(89, 51);
             this.btnTres.TabIndex = 8;
+            this.btnTres.TabStop = false;
             this.btnTres.Text = "3";
             this.btnTres.UseVisualStyleBackColor = true;
             this.btnTres.Click += new System.EventHandler(this.btnTres_Click);
             // 
             // btnPunto
             // 
-            this.btnPunto.Location = new System.Drawing.Point(229, 295);
+            this.btnPunto.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnPunto.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPunto.Location = new System.Drawing.Point(230, 317);
             this.btnPunto.Name = "btnPunto";
             this.btnPunto.Size = new System.Drawing.Size(89, 51);
             this.btnPunto.TabIndex = 9;
+            this.btnPunto.TabStop = false;
             this.btnPunto.Text = ".";
             this.btnPunto.UseVisualStyleBackColor = true;
             this.btnPunto.Click += new System.EventHandler(this.btnPunto_Click);
             // 
             // btnCero
             // 
-            this.btnCero.Location = new System.Drawing.Point(39, 295);
+            this.btnCero.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnCero.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCero.Location = new System.Drawing.Point(40, 317);
             this.btnCero.Name = "btnCero";
             this.btnCero.Size = new System.Drawing.Size(184, 51);
             this.btnCero.TabIndex = 10;
+            this.btnCero.TabStop = false;
             this.btnCero.Text = "0";
             this.btnCero.UseVisualStyleBackColor = true;
             this.btnCero.Click += new System.EventHandler(this.btnCero_Click);
             // 
             // btnIgual
             // 
-            this.btnIgual.Location = new System.Drawing.Point(351, 295);
+            this.btnIgual.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnIgual.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnIgual.Location = new System.Drawing.Point(352, 317);
             this.btnIgual.Name = "btnIgual";
             this.btnIgual.Size = new System.Drawing.Size(89, 51);
             this.btnIgual.TabIndex = 11;
+            this.btnIgual.TabStop = false;
             this.btnIgual.Text = "=";
             this.btnIgual.UseVisualStyleBackColor = true;
             this.btnIgual.Click += new System.EventHandler(this.btnIgual_Click);
             // 
             // btnDividir
             // 
-            this.btnDividir.Location = new System.Drawing.Point(351, 238);
+            this.btnDividir.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnDividir.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDividir.Location = new System.Drawing.Point(352, 260);
             this.btnDividir.Name = "btnDividir";
             this.btnDividir.Size = new System.Drawing.Size(89, 51);
             this.btnDividir.TabIndex = 12;
+            this.btnDividir.TabStop = false;
             this.btnDividir.Text = "/";
             this.btnDividir.UseVisualStyleBackColor = true;
             this.btnDividir.Click += new System.EventHandler(this.btnDividir_Click);
             // 
             // btnMultiplicar
             // 
-            this.btnMultiplicar.Location = new System.Drawing.Point(351, 181);
+            this.btnMultiplicar.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnMultiplicar.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMultiplicar.Location = new System.Drawing.Point(352, 203);
             this.btnMultiplicar.Name = "btnMultiplicar";
             this.btnMultiplicar.Size = new System.Drawing.Size(89, 51);
             this.btnMultiplicar.TabIndex = 13;
+            this.btnMultiplicar.TabStop = false;
             this.btnMultiplicar.Text = "*";
             this.btnMultiplicar.UseVisualStyleBackColor = true;
             this.btnMultiplicar.Click += new System.EventHandler(this.btnMultiplicar_Click);
             // 
             // btnRestar
             // 
-            this.btnRestar.Location = new System.Drawing.Point(351, 124);
+            this.btnRestar.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnRestar.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRestar.Location = new System.Drawing.Point(352, 146);
             this.btnRestar.Name = "btnRestar";
             this.btnRestar.Size = new System.Drawing.Size(89, 51);
             this.btnRestar.TabIndex = 14;
+            this.btnRestar.TabStop = false;
             this.btnRestar.Text = "-";
             this.btnRestar.UseVisualStyleBackColor = true;
             this.btnRestar.Click += new System.EventHandler(this.btnRestar_Click);
             // 
             // btnLimpiar
             // 
-            this.btnLimpiar.Location = new System.Drawing.Point(39, 67);
+            this.btnLimpiar.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnLimpiar.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLimpiar.Location = new System.Drawing.Point(40, 89);
             this.btnLimpiar.Name = "btnLimpiar";
             this.btnLimpiar.Size = new System.Drawing.Size(279, 51);
             this.btnLimpiar.TabIndex = 15;
+            this.btnLimpiar.TabStop = false;
             this.btnLimpiar.Text = "CE";
             this.btnLimpiar.UseVisualStyleBackColor = true;
             this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // 
             // btnSumar
             // 
-            this.btnSumar.Location = new System.Drawing.Point(351, 67);
+            this.btnSumar.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSumar.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSumar.Location = new System.Drawing.Point(352, 89);
             this.btnSumar.Name = "btnSumar";
             this.btnSumar.Size = new System.Drawing.Size(89, 51);
             this.btnSumar.TabIndex = 16;
+            this.btnSumar.TabStop = false;
             this.btnSumar.Text = "+";
             this.btnSumar.UseVisualStyleBackColor = true;
             this.btnSumar.Click += new System.EventHandler(this.btnSumar_Click);
             // 
             // txtResultado
             // 
+            this.txtResultado.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtResultado.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtResultado.Location = new System.Drawing.Point(39, 22);
             this.txtResultado.Name = "txtResultado";
             this.txtResultado.ReadOnly = true;
             this.txtResultado.Size = new System.Drawing.Size(401, 39);
             this.txtResultado.TabIndex = 17;
+            this.txtResultado.TabStop = false;
             this.txtResultado.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // btnUno
+            // 
+            this.btnUno.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnUno.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnUno.Location = new System.Drawing.Point(40, 260);
+            this.btnUno.Name = "btnUno";
+            this.btnUno.Size = new System.Drawing.Size(89, 51);
+            this.btnUno.TabIndex = 4;
+            this.btnUno.TabStop = false;
+            this.btnUno.Text = "1";
+            this.btnUno.UseVisualStyleBackColor = true;
+            this.btnUno.Click += new System.EventHandler(this.btnUno_Click);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(483, 362);
+            this.ClientSize = new System.Drawing.Size(477, 390);
             this.Controls.Add(this.txtResultado);
             this.Controls.Add(this.btnSumar);
             this.Controls.Add(this.btnLimpiar);
@@ -251,7 +305,11 @@
             this.Controls.Add(this.btnNueve);
             this.Controls.Add(this.btnOcho);
             this.Controls.Add(this.btnSiete);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.KeyPreview = true;
+            this.MaximizeBox = false;
             this.Name = "Form1";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Calculadora";
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -264,7 +322,6 @@
         private System.Windows.Forms.Button btnOcho;
         private System.Windows.Forms.Button btnNueve;
         private System.Windows.Forms.Button btnCuatro;
-        private System.Windows.Forms.Button btnUno;
         private System.Windows.Forms.Button btnCinco;
         private System.Windows.Forms.Button btnSeis;
         private System.Windows.Forms.Button btnDos;
@@ -278,6 +335,7 @@
         private System.Windows.Forms.Button btnLimpiar;
         private System.Windows.Forms.Button btnSumar;
         private System.Windows.Forms.TextBox txtResultado;
+        private System.Windows.Forms.Button btnUno;
     }
 }
 
