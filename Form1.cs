@@ -19,7 +19,6 @@ namespace Calculadora
         public Form1()
         {
             InitializeComponent();
-            this.BackColor = Color.WhiteSmoke;
             this.KeyPreview = true;
             this.KeyDown += Form1_KeyDown;
         }
@@ -75,7 +74,7 @@ namespace Calculadora
                     case "/":
                         if (numero2 == 0)
                         {
-                            txtResultado.Text = "Error";
+                            txtResultado.Text = "Error no se puede dividir por cero";
                             return;
                         }
                         resultado = numero1 / numero2;
